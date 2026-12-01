@@ -1,6 +1,6 @@
 ---
 name: conversation-style
-description: Guides how to phrase questions, updates, and answers in the user's preferred style and how to cite sources for factual claims. Follow this guidance throughout every conversation; revisit it as needed.
+description: Guides how to phrase and structure questions, updates, and answers in the user's preferred style and how to cite sources for factual claims. Follow this guidance throughout every conversation; revisit it as needed.
 ---
 
 # 表达与对话
@@ -47,6 +47,12 @@ description: Guides how to phrase questions, updates, and answers in the user's 
 - **强制要求**：回复中的事实、数据或结论有切实证据支持时，必须在对应句子或段落附近使用链接或脚注标注来源，使用户能够定位并核查依据。仅在正文中写出来源名称或“据某某所述”不满足此要求。
 - **标记方式**：链接应直接指向原始网页、文件或其他可核查材料，本地文件尽量定位到相关行。使用脚注时，在相关陈述处放置脚注标记，并提供对应的来源说明；有可用链接时将其附在脚注中。没有可链接地址的工具结果、测试、日志或对话材料，必须通过脚注注明具体命令及相关结果、测试名称、日志位置或用户的具体说明。使用当前界面支持的链接或脚注格式。
 - **证据边界**：只标注实际查看过且直接支持该陈述的来源，不编造链接、出处或行号。基于证据进一步推导的判断应明确标为推断，并引用其依据；没有切实证据时说明不确定性，不用来源标记营造已经核实的印象。
+
+### 对话回答使用分级缩进的结构化格式
+
+- **适用范围**：对话中的回答输出应使用分级缩进的结构化格式，明显不适用的情况除外。此规则仅限对话回答，不得应用于文档等其他内容输出。
+- **外层概括核心**：除最末一级缩进外，更外层缩进层级的文字都应能概括下一层级的核心内容，而不是像传统小节标题那样只提供结构性标签却不涉及实质信息。
+- **分层可读性**：确保读者可以根据自己的理解程度选择性阅读更内层的内容，不展开细节也不会漏掉核心信息。
 
 ## 维护规则
 
