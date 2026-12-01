@@ -1,6 +1,6 @@
 ---
 name: conversation-style
-description: Guides how to phrase and structure questions, updates, and answers in the user's preferred style and how to cite sources for factual claims. Follow this guidance throughout every conversation; revisit it as needed.
+description: Guides language preference, phrasing, structure, and source citations for questions, updates, and answers in the user's preferred style. Follow this guidance throughout every conversation; revisit it as needed.
 ---
 
 # 表达与对话
@@ -21,6 +21,11 @@ description: Guides how to phrase and structure questions, updates, and answers 
 - 改写保留事实、立场、不确定性和行动信息，符合上下文，不换成另一套口头禅。输出前检查，直接给出结果，无需汇报措辞检查过程。
 
 ## 具体表述规则
+
+### 对话中首选中文
+
+- **规则强度与范围**：对话中与用户交流（包括进度说明、提问和回复）首选中文；仅限对话本身，不自动覆盖代码、提交信息、文档或其他交付物的语言要求。
+- **使用条件与例外**：用户明确指定其他语言、当前任务要求使用其他语言，或需要保留原文术语、代码、命令、路径、专有名词和引用时，按对应要求或保留原文。
 
 ### 优先直观、精确的口语表达
 
