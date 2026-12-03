@@ -1,6 +1,14 @@
 # Review within the plan-first workflow
 
-The [first planning commit](plan.md) and documentation-only revisions skip the automated code review gate. Use the standalone [jj-review-gate skill](../../jj-review-gate/SKILL.md) for every code-bearing push, including test changes.
+The [first planning commit](plan.md) and other documentation-only revisions go directly to publication.
+
+## Survey the outgoing change
+
+After implementation and validation, run the [deslopify survey](../../deslopify/SKILL.md) on the outgoing code or test diff, following affected callers as needed. Report concrete simplifications or state that none are warranted. If the user has selected findings to implement, apply those within the agreed scope and rerun affected checks. Continue to automated review of the resulting revision.
+
+## Review and publish
+
+Use the standalone [jj-review-gate skill](../../jj-review-gate/SKILL.md) for every code-bearing push, including test changes.
 Read its entrypoint and [execution procedure](../../jj-review-gate/references/review.md)
 before running the gate. It owns the review criteria, result handling, execution permissions,
 timeout, and findings-driven rework rules.

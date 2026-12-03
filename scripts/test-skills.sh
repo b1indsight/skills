@@ -45,7 +45,7 @@ make_skill() {
 
 source_root="$temporary_root/source repo"
 copy_cli "$source_root"
-for skill in alpha beta plan-first-workflow jj-review-gate; do
+for skill in alpha beta plan-first-workflow deslopify jj-review-gate; do
   make_skill "$source_root" "$skill"
 done
 cli="$source_root/scripts/skills.sh"
@@ -154,6 +154,7 @@ assert_link "$incomplete_project/.agents/skills/alpha" "$incomplete_source/alpha
 dependency_source="$temporary_root/dependency source"
 copy_cli "$dependency_source"
 make_skill "$dependency_source" plan-first-workflow
+make_skill "$dependency_source" deslopify
 dependency_cli="$dependency_source/scripts/skills.sh"
 dependency_project="$temporary_root/dependency project"
 mkdir -p "$dependency_project"
@@ -164,8 +165,13 @@ ln -s "$dependency_source/plan-first-workflow" "$dependency_project/.agents/skil
 run_fails bash "$dependency_cli" doctor "$dependency_project"
 assert_link "$dependency_project/.agents/skills/plan-first-workflow" "$dependency_source/plan-first-workflow"
 make_skill "$dependency_source" jj-review-gate
+mv "$dependency_source/deslopify" "$dependency_source/deslopify-away"
+run_fails bash "$dependency_cli" install "$dependency_project" plan-first-workflow
+run_fails bash "$dependency_cli" doctor "$dependency_project" plan-first-workflow
+mv "$dependency_source/deslopify-away" "$dependency_source/deslopify"
 run_ok bash "$dependency_cli" install "$dependency_project" plan-first-workflow
 run_ok bash "$dependency_cli" doctor "$dependency_project" plan-first-workflow
+assert_absent "$dependency_project/.agents/skills/deslopify"
 assert_absent "$dependency_project/.agents/skills/jj-review-gate"
 
 printf '%s\n' 'skills installation and diagnosis tests passed'
