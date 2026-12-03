@@ -31,7 +31,7 @@ phase needs them.
 | A feature or non-trivial change is requested; no plan PR exists | [Planning (1)](references/plan.md) |
 | The draft plan PR is open; explicit approval is pending | [Approval gate (2)](references/approval-gate.md) |
 | The user approved the plan; implementation is in progress | [Implementation (3)](references/implement.md) |
-| Implementation and validation are complete | [Run deslopify on the outgoing change, then review it](references/review-gate.md) |
+| Implementation and validation are complete | [Deslopify the outgoing change, then review it](references/review-gate.md#deslopify-the-outgoing-change) |
 | Implementation is pushed; validation, readiness, or merge remains | [Finishing (4-5)](references/finish.md) |
 
 ## Supporting references

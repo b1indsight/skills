@@ -2,9 +2,17 @@
 
 The [first planning commit](plan.md) and other documentation-only revisions go directly to publication.
 
-## Survey the outgoing change
+## Deslopify the outgoing change
 
-After implementation and validation, run the [deslopify survey](../../deslopify/SKILL.md) on the outgoing code or test diff, following affected callers as needed. Report concrete simplifications or state that none are warranted. If the user has selected findings to implement, apply those within the agreed scope and rerun affected checks. Continue to automated review of the resulting revision.
+After implementation and validation, inspect the outgoing code or test diff in a read-only pass. Trace the changed behavior through its callers and tests. Use the approved design and earlier review decisions to identify complexity that serves a requirement.
+
+- Look for state kept in sync across callers, unclear resource ownership, and helpers that hide side effects. Before proposing a simpler representation, check which guarantees callers rely on during success, failure, and cancellation.
+- Combine code when it shares a responsibility and the same constraints. For a public interface change, identify affected callers and assess compatibility.
+- For tests and benchmarks, check that fixtures exercise the intended path and that the timed region measures the claimed work.
+
+Report worthwhile findings in the conversation, ordered by maintenance benefit. For each, cite the location and caller, explain the cost and proposed change, and identify how to verify the behavior. Flag suspected defects with their verification status. If nothing warrants a change, proceed directly to review.
+
+Apply any simplifications the user has selected within the agreed scope and rerun affected checks. For a bug fix, reproduce the failure with a regression test. For a performance claim, compare the same workload and configuration before and after the change. Submit the resulting revision to the review gate.
 
 ## Review and publish
 

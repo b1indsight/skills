@@ -54,11 +54,11 @@ skills/
 跨 skill 依赖记录在 [`scripts/skill-dependencies.txt`](scripts/skill-dependencies.txt)，
 每行格式为 `owner dependency`，名称对应本仓库的 skill 目录。安装和诊断时，脚本
 检查依赖目录的 `SKILL.md` 是否可读；依赖从本仓库同级目录读取，脚本不会自动
-为项目增加依赖链接。目前 `plan-first-workflow` 依赖 `deslopify` 和 `jj-review-gate`。
+为项目增加依赖链接。目前 `plan-first-workflow` 依赖 `jj-review-gate`。
 
 ## 项目工作流与独立审查
 
-`plan-first-workflow` 完成实现和验证后，先用 [`deslopify`](deslopify/SKILL.md)
+`plan-first-workflow` 完成实现和验证后，先在内置的 [deslopify 环节](plan-first-workflow/references/review-gate.md#deslopify-the-outgoing-change)
 检查本次代码或测试改动中值得简化的地方，再用 [`jj-review-gate`](jj-review-gate/SKILL.md)
 审查准备推送的版本。工作流的 `scripts/review.sh [revision]` 调用后者维护的审查脚本。
 审查脚本只返回结果和审查通过的 commit ID；设置 bookmark 和推送由工作流负责。

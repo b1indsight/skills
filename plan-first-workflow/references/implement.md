@@ -37,7 +37,7 @@ why ablation does not apply. After simplifying, rerun affected checks before rev
 
 ## Run deslopify, then review and publish
 
-Follow the [deslopify survey](review-gate.md#survey-the-outgoing-change) on the completed implementation. Prepare the resulting implementation, feature-record update, and changelog as one described commit on the published feature tip. Follow the [code-bearing push sequence](jj-mechanics.md) to review that exact commit and publish it on the same bookmark and PR. A critical finding or execution failure stops publication; follow the [review and rework rules](review-gate.md).
+Follow the [deslopify step](review-gate.md#deslopify-the-outgoing-change) on the completed implementation. Prepare the resulting implementation, feature-record update, and changelog as one described commit on the published feature tip. Follow the [code-bearing push sequence](jj-mechanics.md) to review that exact commit and publish it on the same bookmark and PR. A critical finding or execution failure stops publication; follow the [review and rework rules](review-gate.md).
 
 ## Then
 
