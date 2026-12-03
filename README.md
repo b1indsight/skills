@@ -58,9 +58,9 @@ skills/
 
 ## 项目工作流与独立审查
 
-`plan-first-workflow` 负责规划、审批、实现和 PR 收尾，其审查阶段调用独立的
-[`jj-review-gate`](jj-review-gate/SKILL.md)。审查规则、脚本和 schema 只在后者维护。
-两个目录保持同级；工作流的 `scripts/review.sh [revision]` 转发到共享实现。
+`plan-first-workflow` 完成实现和验证后，先在内置的 [deslopify 环节](plan-first-workflow/references/review-gate.md#deslopify-the-outgoing-change)
+检查本次代码或测试改动中值得简化的地方，再用 [`jj-review-gate`](jj-review-gate/SKILL.md)
+审查准备推送的版本。工作流的 `scripts/review.sh [revision]` 调用后者维护的审查脚本。
 审查脚本只返回结果和审查通过的 commit ID；设置 bookmark 和推送由工作流负责。
 原 `review-and-bookmark.sh <bookmark> [revision]` 已移除，手工调用应改用新接口。
 
