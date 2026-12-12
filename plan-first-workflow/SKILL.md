@@ -1,11 +1,13 @@
 ---
 name: plan-first-workflow
-description: Plan and deliver a feature or non-trivial repository change through explicit plan approval and implementation on one bookmark and PR. Use when the project follows the plan-first workflow; route small changes through its lightweight path.
+description: Use for plan-first projects. Investigate unclear requests before opening a PR. Once the need and scope are clear, deliver features through explicit plan approval on one bookmark and PR or use the lightweight path for small changes.
 ---
 
 # Plan-First Feature Workflow
 
-Choose the current phase below and read only its reference. Load shared references when that
+For a new request, start with [investigation (0)](references/investigate.md). Skip further investigation when existing evidence already establishes the need and scope of the change.
+
+For ongoing work, choose the current phase below and read only its reference. Load shared references when that
 phase needs them.
 
 ## Always apply
@@ -21,16 +23,16 @@ phase needs them.
   becomes the implementation PR; never open a second implementation PR or merge/close the
   plan PR to start fresh.
 - The first draft commit contains only the plan, including demo code and its expected result. Do not write tests or production code before explicit user approval.
-- For a trivial or very small change, read [the small-change path](references/small-changes.md)
-  first. It skips planning; code-bearing pushes still require the review gate.
 
 ## Choose the current phase
 
 | Current state | Read |
 | --- | --- |
-| A feature or non-trivial change is requested; no plan PR exists | [Planning (1)](references/plan.md) |
+| The need for a change or its scope is unclear | [Investigation (0)](references/investigate.md) |
+| Evidence supports a trivial or very small change with clear scope | [Small changes](references/small-changes.md) |
+| Evidence supports a scoped feature or non-trivial change and no plan PR exists | [Planning (1)](references/plan.md) |
 | The draft plan PR is open; explicit approval is pending | [Approval gate (2)](references/approval-gate.md) |
-| The user approved the plan; implementation is in progress | [Implementation (3)](references/implement.md) |
+| The plan is approved and implementation is pending or underway | [Implementation (3)](references/implement.md) |
 | Implementation and validation are complete | [Deslopify the outgoing change, then review it](references/review-gate.md#deslopify-the-outgoing-change) |
 | Implementation is pushed; validation, readiness, or merge remains | [Finishing (4-5)](references/finish.md) |
 
