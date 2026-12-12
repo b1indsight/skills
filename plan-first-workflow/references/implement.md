@@ -2,6 +2,19 @@
 
 Implement the explicitly approved plan and its approved amendments on the same bookmark and PR.
 
+## Optional investigation before coding
+
+Before writing tests or implementation code, investigate if the user requests it or if an
+unverified assumption could affect the implementation. Otherwise, skip this step.
+
+State the question and check it against the published feature tip. For example, trace a
+caller, inspect existing tests, or reproduce the reported behavior with an existing command.
+Summarize the evidence, any remaining uncertainty, and how the findings affect the plan.
+
+If the approved plan still applies, proceed directly. If the findings require a plan change,
+follow the [approval gate](approval-gate.md) to record the revision and obtain approval
+before coding.
+
 ## Implement the approved behavior
 
 Start implementation with `jj new "$bookmark"` on the published feature tip. The working copy moves to the new child; the bookmark stays on its parent. Move the bookmark onto implementation code only after review, using the exact reviewed commit ID.
