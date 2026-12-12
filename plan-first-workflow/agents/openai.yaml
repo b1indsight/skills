@@ -1,6 +1,6 @@
 interface:
   display_name: "Plan-First Feature Workflow"
-  short_description: "Plan, get approval, and track the PR's change timeline"
-  default_prompt: "Use $plan-first-workflow. Open a documentation-only draft PR with the acceptance demo, cross-module changes, and rejected alternatives. Stop for explicit approval before writing code or tests. On the same bookmark and PR, update or add behavior tests from the approved demo and reproduce bugs with regression tests. After validation, check outgoing code or tests for needless complexity, then run the review gate before publishing."
+  short_description: "Investigate scope before planning and delivering changes"
+  default_prompt: "Use $plan-first-workflow. Investigate until the evidence shows whether a change is needed and defines its scope. Do not open a PR while either is unclear. Report findings if no change is needed. Use the lightweight path for small changes. For a scoped feature or non-trivial change, open a documentation-only draft PR with the acceptance demo, cross-module changes, and rejected alternatives. Stop for explicit approval before writing code or tests. On the same bookmark and PR, update or add behavior tests from the approved demo and reproduce bugs with regression tests. After validation, check outgoing code or tests for needless complexity, then run the review gate before publishing."
 policy:
   allow_implicit_invocation: true
