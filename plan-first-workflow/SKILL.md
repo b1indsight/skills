@@ -1,6 +1,6 @@
 ---
 name: plan-first-workflow
-description: Use for plan-first projects. Investigate unclear requests before opening a PR. Once the need and scope are clear, deliver features through explicit plan approval on one bookmark and PR or use the lightweight path for small changes.
+description: Plan and deliver features and non-trivial changes in projects that follow the plan-first workflow. Get explicit plan approval before coding and keep the plan and implementation on the same bookmark and PR. Investigate before opening a PR if the need or scope is unclear. Use the lightweight path for small changes.
 ---
 
 # Plan-First Feature Workflow
