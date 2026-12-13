@@ -1,6 +1,6 @@
 # Phase 1: Prepare the first draft PR commit
 
-Fetch the latest base with `jj git fetch --remote origin` and confirm it with `jj log`. Read project guidance, the affected modules and callers, the current architecture and feature flows, and any existing plan for this feature.
+Fetch the latest base with `jj git fetch --remote origin` and confirm it with `jj log`. If the latest base casts doubt on the need or scope of the change, return to [investigation](investigate.md) before opening a PR. Read project guidance, the affected modules and callers, the current architecture and feature flows, and any existing plan for this feature.
 
 The base branch and the build, test, lint, and packaging commands are project facts, not workflow facts. Take them from the project's `AGENTS.md` / `CLAUDE.md` or CI config; if they are not recorded, ask the user or infer them from the repo rather than assuming. Name the feature bookmark `feat/<slug>`, `fix/<slug>`, or `docs/<slug>`.
 
