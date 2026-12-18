@@ -39,6 +39,7 @@ phase needs them.
 ## Supporting references
 
 - When creating or updating the feature record, read [document rules](references/feature-record.md)
-  and use [the template](assets/feature-record-template.md).
+  and use [the template](assets/feature-record-template.md). Revise affected sections in place
+  so the document contains only the current plan. Do not maintain a change history.
 - Before version-control operations, read [Jujutsu mechanics](references/jj-mechanics.md).
 - Before publishing, follow [the workflow review routing](references/review-gate.md). Any documentation-only push skips the automated code review gate; a push containing code or tests uses the standalone [jj-review-gate subskill](../jj-review-gate/SKILL.md).

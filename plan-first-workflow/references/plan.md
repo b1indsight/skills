@@ -4,7 +4,7 @@ Fetch the latest base with `jj git fetch --remote origin` and confirm it with `j
 
 The base branch and the build, test, lint, and packaging commands are project facts, not workflow facts. Take them from the project's `AGENTS.md` / `CLAUDE.md` or CI config; if they are not recorded, ask the user or infer them from the repo rather than assuming. Name the feature bookmark `feat/<slug>`, `fix/<slug>`, or `docs/<slug>`.
 
-The first commit contains only the feature record. Extend it in place or use the [template](../assets/feature-record-template.md). Follow the [document rules](feature-record.md) for architecture changes, cross-module contracts, and rejected alternatives.
+The first commit contains only the feature record. Revise the existing plan in place or create one from the [template](../assets/feature-record-template.md). Follow the [document rules](feature-record.md) for architecture changes, cross-module contracts, and rejected alternatives.
 
 Put demo code **in the plan**: show how a caller triggers the proposed behavior and what result to expect. For an algorithm change, use the existing interface and choose an input that distinguishes the new behavior. If a module boundary changes, sketch the proposed signatures and fields beside the demo. The demo is a proposal, not an executed test or validation result.
 
