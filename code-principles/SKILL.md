@@ -32,6 +32,7 @@ Apply these principles before writing or modifying code. Review the final diff a
 1. Keep logic in the package, service, or module that owns the concept, and reuse its canonical helpers. Do not leak feature-specific details into shared paths or introduce bespoke near-duplicates without a clear reason.
 2. Make type and API boundaries express their invariants explicitly. Do not use unnecessary `any`, `unknown`, casts, optional parameters, or silent fallbacks to hide an unclear contract.
 3. Keep modules cohesive. Split a file when a change adds a distinct responsibility or makes the module materially harder to reason about; judge this by cohesion, not a fixed line count.
+4. Keep module dependencies and calls one-way, from higher to lower levels of abstraction. Lower-level modules must never depend on or call higher-level modules, directly or indirectly.
 
 ## Scope and Consistency
 

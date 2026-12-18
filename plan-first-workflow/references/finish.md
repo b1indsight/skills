@@ -7,14 +7,13 @@ that to the reviewer, and merge.
 
 Read [the document rules](feature-record.md) before updating the feature record.
 
-Compare the behavior tests with the approved acceptance demo. Verify every expected outcome is exercised unless an explicitly approved amendment accounts for the difference. For a bug fix, verify the regression case passes against the fix.
+Compare the behavior tests with the current approved acceptance demo. Verify every expected outcome is exercised. For a bug fix, verify the regression case passes against the fix.
 
-Run the project's required checks (tests, typecheck, lint, or build as specified in `AGENTS.md`) and re-read the final diff. Follow the affected feature walkthrough from its trigger to its observable result. Verify the module map and flow match what ships. Report validation, ablation outcomes, and remaining limitations in the PR; check that design amendments are in the timeline.
-Push the updated document on the same bookmark before marking the PR ready. Mark the draft PR
-ready **only** when implementation, docs, changelog, and validation are all complete.
+Run the project's required checks (tests, typecheck, lint, or build as specified in `AGENTS.md`) and re-read the final diff against the approved plan. Follow the affected feature walkthrough from its trigger to its observable result. Verify the module map and flow match what ships. Report validation, ablation outcomes, and remaining limitations in the PR.
 
-If validation forces more code changes, update the timeline for design amendments and rerun affected ablation comparisons. That's another code-bearing push: route it through the
-shared review gate again, on the same bookmark (see [review-gate.md](review-gate.md)).
+If validation requires a plan change, revise the affected sections in place and obtain [explicit approval](approval-gate.md) before implementing it. For any further code changes, rerun affected ablation comparisons and use the [shared review gate](review-gate.md) again on the same bookmark.
+
+Push any documentation updates on the same bookmark. Mark the draft PR ready **only** when implementation, docs, changelog, and validation are all complete.
 
 ## 5. Merge
 

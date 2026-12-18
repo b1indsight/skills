@@ -9,10 +9,9 @@ Apply these constraints before invoking tools and throughout the task.
 
 ## File Reading
 
-1. Limit an ordinary file-read call to at most 80 lines. When the relevant location is already known, read only that range and include the smallest useful amount of surrounding context.
-2. Before reading a large file, search for relevant filenames, symbols, or text to locate the likely range. Then read the matching region in chunks of no more than 80 lines.
-3. Do not work around the limit by reading an entire large file as consecutive 80-line chunks. Refine the search or inspect only additional ranges justified by the task.
-4. A whole-file read is acceptable when the file is known to contain no more than 80 lines. If its size is unknown, check its line count or begin with a targeted search instead of dumping the file.
+1. Read the smallest useful range, normally up to 80 lines per call. For a large file, locate the relevant section by searching for symbols or text unless you already know its location.
+2. If that range would split related logic you need to understand together, extend the read to cover it. For example, read a function's error handling alongside the operation it protects, even if the function exceeds 80 lines.
+3. Read a whole file only when you need all of it. If its size is unknown, check the line count or start with a targeted search. Avoid scanning a large file in consecutive chunks when a narrower search would suffice.
 
 ## File Writing
 
