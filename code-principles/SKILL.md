@@ -7,6 +7,16 @@ description: Mandatory code principles for any task that updates code. Use this 
 
 Apply these principles before writing or modifying code. Review the final diff against them before finishing the task.
 
+## Architecture Before Implementation
+
+Sound layering and cohesive modules take precedence over minimizing the diff. A working feature that breaks module boundaries is incomplete.
+
+1. Before coding, trace the affected flow. Identify which module owns each rule and state change, what callers need from its public API, and which way dependencies must run. If the existing boundaries fit, implement directly within them.
+2. If the feature would force callers to reach into another module's internals or duplicate its decisions, fix the affected boundary first. Move the decision to its owner and expose the operation callers need. Keep coordination across modules in the layer responsible for the workflow.
+3. Do not bypass boundaries with shared mutable state, callbacks that reverse dependencies, or flags threaded through unrelated layers. If implementation reveals a need for such a shortcut, stop and revisit the design before continuing.
+
+For example, if both an HTTP handler and a background job can cancel an order, put cancellation rules and the state transition in the order module. Both callers invoke the same operation. Neither should inspect storage fields to decide whether cancellation is allowed.
+
 ## Testing Principles
 
 1. Keep test scope proportional to the change's risk and complexity: invest more where a failure is costly or the logic is complex, and less where it is trivial.
@@ -36,7 +46,7 @@ Apply these principles before writing or modifying code. Review the final diff a
 
 ## Scope and Consistency
 
-1. Make the smallest coherent change that solves the problem. Include tightly coupled restructuring when it materially simplifies the implementation or prevents the change from adding structural debt, but don't refactor unrelated code, add speculative flexibility (YAGNI), or widen scope beyond the task.
+1. Choose the smallest change that meets both the functional and architectural requirements. Include restructuring required to preserve module boundaries. Keep it confined to the affected flow and avoid unrelated cleanup or speculative flexibility (YAGNI).
 2. Match the surrounding code's conventions, naming, and idioms instead of introducing your own.
 
 ## Error Handling
@@ -46,4 +56,4 @@ Apply these principles before writing or modifying code. Review the final diff a
 
 ## Completion Check
 
-Before finishing, review the final diff against the principles above and confirm the test scope stays proportional to the change's risk and complexity.
+Trace the changed calls and data flow in the final diff. Check that each rule has one owner, callers use public contracts, and dependencies remain one-way. Fix any new boundary violations before delivery, even if tests pass. Review the remaining principles and confirm that test scope matches the change's risk and complexity.
