@@ -54,7 +54,7 @@ skills/
 跨 skill 依赖记录在 [`scripts/skill-dependencies.txt`](scripts/skill-dependencies.txt)，
 每行格式为 `owner dependency`，名称对应本仓库的 skill 目录。安装和诊断时，脚本
 检查依赖目录的 `SKILL.md` 是否可读；依赖从本仓库同级目录读取，脚本不会自动
-为项目增加依赖链接。目前 `plan-first-workflow` 依赖 `jj-review-gate`。
+为项目增加依赖链接。目前 `plan-first-workflow` 依赖 `jj-review-gate`，两者都依赖 `code-principles`。
 
 ## 项目工作流与独立审查
 

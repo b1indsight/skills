@@ -45,7 +45,7 @@ make_skill() {
 
 source_root="$temporary_root/source repo"
 copy_cli "$source_root"
-for skill in alpha beta plan-first-workflow jj-review-gate; do
+for skill in alpha beta plan-first-workflow jj-review-gate code-principles; do
   make_skill "$source_root" "$skill"
 done
 cli="$source_root/scripts/skills.sh"
@@ -164,8 +164,13 @@ ln -s "$dependency_source/plan-first-workflow" "$dependency_project/.agents/skil
 run_fails bash "$dependency_cli" doctor "$dependency_project"
 assert_link "$dependency_project/.agents/skills/plan-first-workflow" "$dependency_source/plan-first-workflow"
 make_skill "$dependency_source" jj-review-gate
+run_fails bash "$dependency_cli" doctor "$dependency_project" plan-first-workflow
+run_fails bash "$dependency_cli" install "$dependency_project" jj-review-gate
+assert_absent "$dependency_project/.agents/skills/jj-review-gate"
+make_skill "$dependency_source" code-principles
 run_ok bash "$dependency_cli" install "$dependency_project" plan-first-workflow
 run_ok bash "$dependency_cli" doctor "$dependency_project" plan-first-workflow
 assert_absent "$dependency_project/.agents/skills/jj-review-gate"
+assert_absent "$dependency_project/.agents/skills/code-principles"
 
 printf '%s\n' 'skills installation and diagnosis tests passed'

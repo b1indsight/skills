@@ -30,6 +30,10 @@ case "${0##*/}" in
     exit 2
     ;;
   codex)
+    # Both entry points must supply the source rules without a project code-principles link.
+    prompt=${!#}
+    [[ "$prompt" == *"$(cat "$FAKE_PRINCIPLES_FILE")"* ]]
+    [[ "$prompt" == *"architecture violation as critical"* ]]
     report=
     while (( $# > 0 )); do
       if [[ "$1" == "--output-last-message" ]]; then
@@ -69,11 +73,6 @@ case "${0##*/}" in
 esac
 
 repository_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-gates=(
-  "$repository_root/jj-review-gate/scripts/review.sh"
-  "$repository_root/plan-first-workflow/scripts/review.sh"
-)
-
 cache_root="$repository_root/.cache/$(date +%F)"
 mkdir -p "$cache_root"
 temporary_root=$(mktemp -d "$cache_root/review-gate-output.XXXXXX")
@@ -88,7 +87,12 @@ export FAKE_BOOKMARK_LOG="$temporary_root/bookmark.log"
 mkdir -p "$fake_bin" "$FAKE_GIT_DIR"
 mkdir -p "$FAKE_WORKSPACE/.agents/skills"
 ln -s "$repository_root/plan-first-workflow" "$FAKE_WORKSPACE/.agents/skills/plan-first-workflow"
-gates[1]="$FAKE_WORKSPACE/.agents/skills/plan-first-workflow/scripts/review.sh"
+ln -s "$repository_root/jj-review-gate" "$temporary_root/jj-review-gate"
+export FAKE_PRINCIPLES_FILE="$repository_root/code-principles/SKILL.md"
+gates=(
+  "$temporary_root/jj-review-gate/scripts/review.sh"
+  "$FAKE_WORKSPACE/.agents/skills/plan-first-workflow/scripts/review.sh"
+)
 
 for command in jj git codex; do
   ln -s "$repository_root/scripts/test-review-gate-output.sh" "$fake_bin/$command"
