@@ -24,6 +24,12 @@ phase needs them.
   plan PR to start fresh.
 - The first draft commit contains only the plan, including demo code and its expected result. Do not write tests or production code before explicit user approval.
 
+## Architecture check before coding
+
+Before designing a code change and before starting or resuming implementation (including tests and small fixes), read and apply [code-principles](../code-principles/SKILL.md) from the workflow's physical source directory. Trace the affected callers and data flow. Identify who owns each rule and state transition, which public contracts callers use, and the direction of dependencies.
+
+For planned changes spanning modules, record those decisions in the feature record and verify them against the code before editing. If the design requires bypassing an owner or threading feature details through unrelated layers, resolve the boundary first. Return material changes to the approved design for approval. For a small local fix, check the existing boundary in place without creating a plan.
+
 ## Choose the current phase
 
 | Current state | Read |

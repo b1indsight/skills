@@ -13,6 +13,14 @@ for command in jj git codex jq; do
   fi
 done
 
+# Resolve sibling skills before changing directories, including for symlinked installs.
+script_dir=$(cd "$(dirname "$0")" && pwd -P)
+principles_file="$script_dir/../../code-principles/SKILL.md"
+if ! principles=$(cat "$principles_file") || [[ -z "$principles" ]]; then
+  echo "review gate failed: missing or empty code-principles: $principles_file" >&2
+  exit 66
+fi
+
 revision=${1:-@}
 workspace_root=$(jj root)
 cd "$workspace_root"
@@ -36,7 +44,6 @@ commit_id=$revision_commits
 change_id=$(jj log -r "$commit_id" --no-graph -T 'change_id.shortest(12)')
 git_dir=$(git rev-parse --absolute-git-dir)
 report_dir="$git_dir/jj-reviews"
-script_dir=$(cd "$(dirname "$0")" && pwd)
 schema="$script_dir/review-schema.json"
 report="$report_dir/${change_id}-${commit_id:0:12}.json"
 diff_file="$report_dir/${change_id}-${commit_id:0:12}.diff"
@@ -86,7 +93,8 @@ Shared rules for both children:
 - Calibrate severity to demonstrated impact and reachability. Critical means a confirmed,
   realistically reachable issue causing data loss or corruption, authentication or authorization
   bypass, sensitive-data exposure, remote code execution, catastrophic service outage, or broad
-  failure of core functionality with no practical workaround. High means a confirmed major
+  failure of core functionality with no practical workaround. The severe architecture
+  violations defined for Child 2 below are also critical. High means a confirmed major
   security or correctness regression with substantial but non-catastrophic impact or a practical
   workaround. Medium means a confirmed limited-condition or edge-path defect whose impact is
   recoverable or readily avoided. Low means a smaller actionable defect or a material
@@ -106,6 +114,18 @@ enough to establish how changed behavior reaches callers or users. Leave structu
 complexity and maintainability analysis to the other child.
 
 Child 2 assignment: complexity
+Pass the complete code-principles text below to this child as read-only review criteria.
+Trace changed calls and state writes across module boundaries. Classify a new severe
+architecture violation as critical when a cross-layer dependency, leaked responsibility,
+or API bypass creates a dependency cycle, skips a required invariant, or gives multiple
+modules independent authority over the same business rule or state transition. Cite the
+specific path, affected owner, and concrete consequence. Passing tests do not waive this
+rule. A different preferred layering or a hypothetical future risk alone does not qualify.
+
+<code-principles>
+$principles
+</code-principles>
+
 Review material complexity and maintainability regressions: accidental branching or state
 complexity, indirection that does not reduce complexity, a clearly simpler structure that
 removes concepts or branches, logic outside its canonical owner, duplication of a canonical

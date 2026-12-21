@@ -25,6 +25,10 @@ it does not replace either review with its own. Both child reviews must complete
 
 - Review execution, both child reviews, and structured-result parsing must succeed for a valid
   gate result. A missing or incomplete child review fails closed.
+- The complexity reviewer applies the bundled [code-principles](../code-principles/SKILL.md)
+  as read-only criteria. A new severe boundary violation is critical when a traced path
+  shows a dependency cycle, a bypassed invariant, or competing owners of a business rule
+  or state transition. Cite the path and consequence. Design preferences alone never block.
 - Report every finding. Critical findings fail the gate; high, medium, and low findings
   are report-only.
 - The gate reviews and reports; it does not set bookmarks, push changes, or modify source files.
